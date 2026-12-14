@@ -1,0 +1,116 @@
+---
+paths:
+  - "src/components/**/*.tsx"
+  - "src/pages/**/*.tsx"
+  - "src/hooks/**/*.ts"
+---
+
+# File Structure Conventions
+
+## Within a Component File (order matters)
+
+```typescript
+// 1. Imports: external packages (react included) sorted alphabetically, then internal
+//    via the `@/` alias, then siblings. Always import from the concrete file — never
+//    from a folder or an index (no barrels).
+import { useCallback, useMemo, useState } from 'react';
+import { useSearchTransactions } from '@/hooks/transactions/search-transactions.hook';
+import type { TransactionListProps, TransactionDTO } from '@/types/transactions.types';
+
+// 2. No inline types: props/state interfaces live in src/types/<domain>.types.ts
+//    Exception: a provider's `({ children }: { children: ReactNode })`.
+
+// 3. Constants
+const DEFAULT_PAGE_SIZE = 25;
+
+// 4. Component
+export const TransactionList = ({ familyId, onSelect }: TransactionListProps) => {
+  // 4a. Hooks (external first)
+  const { data, isFetching } = useSearchTransactions({ familyId });
+
+  // 4b. State
+  const [selectedId, setSelectedId] = useState<string>();
+
+  // 4c. Derived values / memoization
+  const sorted = useMemo(
+    () => data?.slice().sort((a, b) => b.date.getTime() - a.date.getTime()),
+    [data],
+  );
+
+  // 4d. Callbacks
+  const handleSelect = useCallback(
+    (transaction: TransactionDTO) => {
+      setSelectedId(transaction.id);
+      onSelect(transaction);
+    },
+    [onSelect],
+  );
+
+  // 4e. Effects
+
+  // 4f. Render helpers (if complex)
+  const renderItem = (transaction: TransactionDTO) => (
+    <li key={transaction.id} onClick={() => handleSelect(transaction)}>
+      {transaction.description}
+    </li>
+  );
+
+  // 4g. Main render
+  if (isFetching) return <p>Cargando…</p>;
+  return <ul>{sorted?.map(renderItem)}</ul>;
+};
+
+// 5. Helper components (at bottom). Pure helper functions go to src/helpers/<domain>/<name>.ts
+const AmountBadge = ({ tone }: { tone: 'income' | 'expense' }) => (
+  <span className={tone === 'income' ? 'text-green-600' : 'text-red-600'} />
+);
+```
+
+## Hook File Structure
+
+```typescript
+// /src/hooks/[domain]/[action]-[entity].hook.ts
+
+import { useQuery } from '@tanstack/react-query';
+import { api } from '@/services/api';
+import type { TransactionDTO } from '@/types/transactions.types';
+
+/**
+ * Fetches a family's transactions.
+ *
+ * @param options - familyId and enabled state
+ * @returns React Query result with transaction data
+ */
+export const useSearchTransactions = ({
+  familyId,
+  enabled = true,
+}: {
+  familyId?: string;
+  enabled?: boolean;
+} = {}) =>
+  useQuery({
+    queryKey: searchTransactionsCacheKey(familyId),
+    queryFn: async () => (await api.get<TransactionDTO[]>('/transactions')).data,
+    enabled: enabled && !!familyId,
+  });
+
+// Export the cache key for query invalidation
+export const searchTransactionsCacheKey = (familyId?: string) => ['transactions', 'search', familyId];
+```
+
+**Helper extraction threshold**: a single private utility function may live at the bottom of the hook file it serves. With 2 or more, or when reusable across hooks, move them to `src/helpers/[domain]/<name>.ts` and import that file directly.
+
+## Type File Structure
+
+```typescript
+// /src/types/transactions.types.ts
+
+// DTOs
+export interface TransactionDTO { id: string; amount: number; description: string; date: Date }
+
+// Form values — separate for Create/Update
+export interface UpdateTransactionFormValues { id: string; amount: number; description: string }
+export interface CreateTransactionFormValues extends Omit<UpdateTransactionFormValues, 'id'> {
+  familyId: string;
+}
+```
