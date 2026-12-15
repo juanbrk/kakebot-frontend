@@ -1,7 +1,7 @@
 # /worktree — Crear nuevo worktree para desarrollo paralelo
 
 Automatiza la creación de un worktree de git listo para trabajar:
-crea la rama, instala dependencias, copia los archivos .env y abre VSCode.
+crea la rama, instala dependencias, copia los archivos .env y los hooks locales de Claude. No abre VSCode.
 
 ## Input
 

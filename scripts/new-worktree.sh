@@ -174,15 +174,6 @@ else
   echo -e "  ${YELLOW}(sin $CLAUDE_SETTINGS ni settings.example.json — el worktree no tendrá hooks)${NC}"
 fi
 
-# ── Open VSCode ────────────────────────────────────────────────────────────────
-
-if command -v code &> /dev/null; then
-  echo ""
-  # Unset CLAUDECODE so the new window can start its own Claude Code session
-  # (the inherited variable blocks a nested session launch).
-  env -u CLAUDECODE code "$WORKTREE_PATH"
-fi
-
 # ── Summary ────────────────────────────────────────────────────────────────────
 
 echo ""
@@ -194,6 +185,6 @@ echo "  Ruta:   $WORKTREE_PATH"
 echo "  Rama:   $BRANCH_NAME"
 echo ""
 echo -e "${BLUE}Próximos pasos:${NC}"
-echo "  1. Abrí una terminal en la nueva ventana de VSCode"
+echo "  1. cd \"$WORKTREE_PATH\""
 echo "  2. npm run dev"
 echo ""
