@@ -94,8 +94,14 @@ Confirmá: worktree path, rama creada, ubicación del TICKET.md, próximos pasos
 
 ### 6. Modo B — worktree desde una rama remota existente
 
-Cuando el worktree se crea a partir de una rama que ya existe y **no hay texto de
-ticket**, igual hay que crear TICKET.md con las 6 secciones. `## Contexto` lleva una
+Cuando `$ARGUMENTS` es el nombre de una rama que ya existe en origin (p. ej.
+`feature/mi-rama`) y **no hay texto de ticket**, correr:
+
+```bash
+bash scripts/new-worktree.sh --from-remote "<rama>"
+```
+
+Luego igual hay que crear TICKET.md con las 6 secciones. `## Contexto` lleva una
 sola línea:
 
     Rama `<rama>` → `<base>`. Worktree creado desde una rama remota existente —
