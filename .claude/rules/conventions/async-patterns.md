@@ -5,7 +5,7 @@ paths:
   - "src/hooks/**/*.ts"
 ---
 
-# React Query: `isFetching` vs `isLoading`
+# RTK Query: `isFetching` vs `isLoading`
 
 `isLoading` is `true` only when there is **no cached data** and a fetch is in flight. On any later fetch — including when a drawer or modal reopens with stale cached data — it is `false` even while the refetch runs. `isFetching` is `true` on **every** active fetch.
 
@@ -23,7 +23,7 @@ if (isLoading) return <Skeleton />;
 
 Use `isLoading` only when you explicitly want stale data shown without re-triggering the skeleton (e.g. background syncs where a layout shift would be disruptive).
 
-Note: `src/main.tsx` sets a 5 min global `staleTime`, so cached data is common; the rule still applies to anything that can remount.
+Note: RTK Query keeps unused data for `keepUnusedDataFor` seconds, and `onSnapshot` subscriptions keep it fresh, so cached data is common; the rule still applies to anything that can remount.
 
 ---
 
@@ -31,27 +31,27 @@ Note: `src/main.tsx` sets a 5 min global `staleTime`, so cached data is common; 
 
 Never leave a promise floating. When the result does not matter, mark it explicitly; when it does, chain `.then(...).catch(...)`.
 
-- Prefer TanStack `mutate()`: it returns `void` and routes a rejection to the mutation's `onError`.
-- `mutateAsync()` rejects on failure, so it needs `.catch()` (or a surrounding `try`/`catch`); a bare `void mutateAsync(...)` is an unhandled rejection.
+- An RTK Query mutation trigger returns a promise that resolves with `{ data }` or `{ error }`; it does not reject. Call `.unwrap()` to get a promise that rejects on failure, and always chain `.catch()` (or use `try`/`catch`).
+- A bare `void trigger(id)` silently drops the error, and `trigger(id).unwrap()` without `.catch()` is an unhandled rejection.
 - `void promise;` as a standalone statement is acceptable only if the promise cannot reject unhandled.
 
 ```typescript
-// ✅ mutate() — the mutation's onError handles failure
+// ✅ unwrap() — the caller handles the rejection
 onClick={() => {
-  deleteTransaction.mutate(id);
-}}
-
-// ✅ mutateAsync() — the caller catches
-onClick={() => {
-  deleteTransaction
-    .mutateAsync(id)
+  deleteTransaction(id)
+    .unwrap()
     .then(() => { closeDrawer(); })
-    .catch(() => { /* surfaced by the api interceptor */ });
+    .catch(() => { showError(); });
 }}
 
 // ❌ unhandled rejection
 onClick={() => {
-  void deleteTransaction.mutateAsync(id);
+  void deleteTransaction(id).unwrap();
+}}
+
+// ❌ error silently dropped
+onClick={() => {
+  void deleteTransaction(id);
 }}
 ```
 

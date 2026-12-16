@@ -71,15 +71,15 @@ const AmountBadge = ({ tone }: { tone: 'income' | 'expense' }) => (
 ```typescript
 // /src/hooks/[domain]/[action]-[entity].hook.ts
 
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/services/api';
-import type { TransactionDTO } from '@/types/transactions.types';
+// The endpoint (Firestore queryFn filtering by familyId, plus onSnapshot) is defined
+// once in the RTK Query slice file, e.g. src/store/transactions.api.ts.
+import { useSearchTransactionsQuery } from '@/store/transactions.api';
 
 /**
  * Fetches a family's transactions.
  *
  * @param options - familyId and enabled state
- * @returns React Query result with transaction data
+ * @returns RTK Query result with transaction data
  */
 export const useSearchTransactions = ({
   familyId,
@@ -88,15 +88,12 @@ export const useSearchTransactions = ({
   familyId?: string;
   enabled?: boolean;
 } = {}) =>
-  useQuery({
-    queryKey: searchTransactionsCacheKey(familyId),
-    queryFn: async () => (await api.get<TransactionDTO[]>('/transactions')).data,
-    enabled: enabled && !!familyId,
-  });
+  useSearchTransactionsQuery({ familyId: familyId ?? '' }, { skip: !enabled || !familyId });
 
-// Export the cache key for query invalidation
-export const searchTransactionsCacheKey = (familyId?: string) => ['transactions', 'search', familyId];
+// Cache invalidation uses RTK Query tags declared on the endpoint, not exported keys.
 ```
+
+Hook files wrap the generated RTK Query hook (never re-export it: re-exports are barrel imports).
 
 **Helper extraction threshold**: a single private utility function may live at the bottom of the hook file it serves. With 2 or more, or when reusable across hooks, move them to `src/helpers/[domain]/<name>.ts` and import that file directly.
 

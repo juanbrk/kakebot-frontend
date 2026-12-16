@@ -20,7 +20,8 @@ Non-negotiable constraints. They are always on; no other rule overrides them.
 ## Code Standards
 
 - **NEVER install packages without approval.**
-- **NEVER skip checks.** After editing, run `npm run lint` and `npm run type-check`; the work is not done until both pass.
+- **NEVER skip checks.** After editing, run `npm run lint`, `npm run type-check` and, once the test runner is installed, `npm run test`; the work is not done until all pass.
 - **NEVER use barrel imports** (`index.ts` re-exports, `export * from`, `export * as X from`). Import from the concrete file. See `architecture.md`.
-- **NEVER install automated test frameworks** (Jest, Vitest, Playwright, Cypress, Puppeteer, Selenium). All QA is manual, in the browser, by the User.
+- **The testing stack is fixed**: Vitest + React Testing Library (unit/component), Playwright against the Firebase emulators (e2e) and Storybook (components). **NEVER add another runner** (Jest, Cypress, Puppeteer, Selenium). Each tool is installed only with approval, one step at a time.
+- **Pure logic ships with tests**: any helper, selector or transformer that produces a number or date the user sees (totals, month boundaries, parsing, formatting) gets a unit test in the same change.
 - No "cleanup" changes outside the scope of the current task. Complex refactors and state-management changes are discussed first and tested across every affected component.

@@ -3,12 +3,16 @@
 Frontend of a household-finance platform (Kakebo-style; UI text and comments are in Spanish). React 18 + TypeScript (strict, `noUnusedLocals/Parameters`) + Vite + Tailwind. Early scaffold: pages (`Dashboard`, `Transactions`, `Reports`, `Settings`) are mostly placeholders.
 
 - **Routing**: `src/App.tsx` — `BrowserRouter` with all pages nested under `Layout` (sidebar/shell using `<Outlet>`); `/` redirects to `/dashboard`.
-- **Server state**: React Query provider is set up in `src/main.tsx` (5 min `staleTime`, 1 retry, no refetch on window focus). Use it for API data.
-- **API client**: `src/services/api.ts` exports a shared axios instance (`baseURL` = `VITE_API_BASE_URL`, default `/api`). The auth-token and 401-logout interceptors are TODO stubs awaiting Firebase Auth.
-- **Dev proxy**: `vite.config.ts` proxies `/api` to `VITE_API_URL` (a Firebase Functions emulator URL, default `http://localhost:5001`). Backend is Firebase; env vars are listed in `.env.example`.
+- **Migration status**: the rules below describe the target stack. Until the migration ticket lands, `src/main.tsx`, `src/services/api.ts` and `package.json` still use React Query, axios and `recharts`; do not add new code on those.
+- **State**: Redux Toolkit store. UI state (selected month, ARS/USD, filters) lives in slices; server data lives in RTK Query. Derived values use memoized selectors (`createSelector`), each with a unit test.
+- **Reads**: Firestore directly, through RTK Query `queryFn` plus `onCacheEntryAdded` with `onSnapshot`. The backend writes `monthly_summaries/{familyId}_{YYYY-MM}` from Firestore triggers and the web only reads them. **Every query filters by `familyId`, taken from the custom claim.** No balance math in the browser.
+- **Writes**: only through Firebase Functions (callable). The web never writes to Firestore directly.
+- **Auth**: Firebase Auth (email). The account is linked to the Telegram user once, with a code from the bot's `/vincular` command.
+- **Backend**: a separate repo (`kakebot-backend`, polyrepo). Env vars are listed in `.env.example`.
+- **Shared code**: `@juanbrk/kakebot-shared` (GitHub Packages, published by backend CI) provides shared types plus `parseArgentineAmount`, `formatARS` and `formatUSD`. Never reimplement them here. The `.npmrc` token comes from the environment and is never committed. The no-barrel rule covers this repo's own code, not the package's entry point.
 - **Types**: domain models (`User`, `Transaction`, `Category`, …) live in `src/types/index.ts`. Currencies are `ARS | USD`; users belong to a `familyId` and can have a `telegramId` (a Telegram bot is part of the wider system).
-- **Path aliases**: `@/*` → `src/*`, and `@shared/*` → `../shared/*` (a sibling `shared` directory outside this repo, expected to hold types shared with the backend; it doesn't exist in this checkout). Aliases are declared in both `vite.config.ts` and `tsconfig.json` — keep them in sync.
-- **Forms/validation**: `react-hook-form` + `zod` via `@hookform/resolvers`; charts use `recharts`; dates use `date-fns`.
+- **Path aliases**: `@/*` → `src/*` only (the old `@shared/*` alias is removed in the migration ticket). Aliases are declared in both `vite.config.ts` and `tsconfig.json` — keep them in sync.
+- **Forms/validation**: `react-hook-form` + `zod` via `@hookform/resolvers`; charts use ECharts behind one wrapper component; component docs live in Storybook; dates use `date-fns`.
 
 ## No barrel imports
 

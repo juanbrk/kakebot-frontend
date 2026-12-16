@@ -28,11 +28,11 @@ npm run lint         # eslint, --max-warnings 0 (any warning fails)
 npm run preview      # serve the built dist/
 ```
 
-No test runner is configured; QA is manual, in the browser.
+Testing stack (fixed): Vitest + React Testing Library, Playwright against the Firebase emulators, Storybook. The runners are installed step by step with approval; once they exist, `npm run test` (unit/component) and `npm run test:e2e` (Playwright) join the checks, and the User still confirms behavior in the browser.
 
 ## After editing
 
-Always run `npm run lint` and `npm run type-check`.
+Always run `npm run lint` and `npm run type-check`, plus `npm run test` once the test runner is installed.
 
 ## Rules (`.claude/rules/`)
 
