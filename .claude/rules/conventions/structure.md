@@ -90,7 +90,8 @@ export const useSearchTransactions = ({
 } = {}) =>
   useSearchTransactionsQuery({ familyId: familyId ?? '' }, { skip: !enabled || !familyId });
 
-// Cache invalidation uses RTK Query tags declared on the endpoint, not exported keys.
+// No cache tags: onSnapshot keeps this endpoint current, and mutations never invalidate it
+// (see "Writes" in architecture.md).
 ```
 
 Hook files wrap the generated RTK Query hook (never re-export it: re-exports are barrel imports).

@@ -7,23 +7,25 @@ paths:
 
 # RTK Query: `isFetching` vs `isLoading`
 
-`isLoading` is `true` only when there is **no cached data** and a fetch is in flight. On any later fetch — including when a drawer or modal reopens with stale cached data — it is `false` even while the refetch runs. `isFetching` is `true` on **every** active fetch.
+`isLoading` is `true` only on the hook's **first** load, when it has no data at all; after that it stays `false`. `isFetching` is `true` on **every** request in flight, including when the query argument changes (switching the selected month, the currency, a filter).
 
-**Rule:** use `isFetching` (not `isLoading`) for skeleton/loading guards in any component that can remount (drawers, modals, side panels). With `isLoading`, stale data flashes through without a loading indicator on every reopen after the first.
+On an argument change the hook keeps returning the **previous** argument's `data` while the new one loads (`currentData` is `undefined` until it arrives). Guarded by `isLoading`, the screen shows last month's totals under this month's label.
+
+**Rule:** use `isFetching` (or `currentData`) for skeleton/loading guards on any query whose arguments can change.
 
 ```typescript
-// ✅ Correct — shows the skeleton on every reopen
-const { data, isFetching, isError } = useSearchTransactions({ enabled: open });
+// ✅ Correct — skeleton while the newly selected month loads
+const { data, isFetching, isError } = useMonthlySummary({ familyId, month });
 if (isFetching) return <Skeleton />;
 
-// ❌ Wrong — stale data shows on reopen; isLoading is false once the cache is populated
-const { data, isLoading } = useSearchTransactions({ enabled: open });
+// ❌ Wrong — after the first load, isLoading stays false: the previous month's data shows for the new month
+const { data, isLoading } = useMonthlySummary({ familyId, month });
 if (isLoading) return <Skeleton />;
 ```
 
-Use `isLoading` only when you explicitly want stale data shown without re-triggering the skeleton (e.g. background syncs where a layout shift would be disruptive).
+**Remounts are not refetches.** A drawer or modal that reopens while its cache entry is still alive (`keepUnusedDataFor`) gets the cached data instantly, with no fetch, and `onSnapshot` has kept it current; showing it is correct. Do not add `refetchOnMountOrArgChange` to force a skeleton: it costs Firestore reads for data that is not any fresher. Changes pushed by `onSnapshot` update the cache without a fetch, so they never toggle `isFetching`.
 
-Note: RTK Query keeps unused data for `keepUnusedDataFor` seconds, and `onSnapshot` subscriptions keep it fresh, so cached data is common; the rule still applies to anything that can remount.
+Use `isLoading` only for first-load-only placeholders, where a skeleton on later fetches would cause a disruptive layout shift.
 
 ---
 
