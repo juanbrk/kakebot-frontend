@@ -5,25 +5,27 @@ paths:
   - "src/hooks/**/*.ts"
 ---
 
-# React Query: `isFetching` vs `isLoading`
+# RTK Query: `isFetching` vs `isLoading`
 
-`isLoading` is `true` only when there is **no cached data** and a fetch is in flight. On any later fetch — including when a drawer or modal reopens with stale cached data — it is `false` even while the refetch runs. `isFetching` is `true` on **every** active fetch.
+`isLoading` is `true` only on the hook's **first** load, when it has no data at all; after that it stays `false`. `isFetching` is `true` on **every** request in flight, including when the query argument changes (switching the selected month, the currency, a filter).
 
-**Rule:** use `isFetching` (not `isLoading`) for skeleton/loading guards in any component that can remount (drawers, modals, side panels). With `isLoading`, stale data flashes through without a loading indicator on every reopen after the first.
+On an argument change the hook keeps returning the **previous** argument's `data` while the new one loads (`currentData` is `undefined` until it arrives). Guarded by `isLoading`, the screen shows last month's totals under this month's label.
+
+**Rule:** use `isFetching` (or `currentData`) for skeleton/loading guards on any query whose arguments can change.
 
 ```typescript
-// ✅ Correct — shows the skeleton on every reopen
-const { data, isFetching, isError } = useSearchTransactions({ enabled: open });
+// ✅ Correct — skeleton while the newly selected month loads
+const { data, isFetching, isError } = useMonthlySummary({ familyId, month });
 if (isFetching) return <Skeleton />;
 
-// ❌ Wrong — stale data shows on reopen; isLoading is false once the cache is populated
-const { data, isLoading } = useSearchTransactions({ enabled: open });
+// ❌ Wrong — after the first load, isLoading stays false: the previous month's data shows for the new month
+const { data, isLoading } = useMonthlySummary({ familyId, month });
 if (isLoading) return <Skeleton />;
 ```
 
-Use `isLoading` only when you explicitly want stale data shown without re-triggering the skeleton (e.g. background syncs where a layout shift would be disruptive).
+**Remounts are not refetches.** A drawer or modal that reopens while its cache entry is still alive (`keepUnusedDataFor`) gets the cached data instantly, with no fetch, and `onSnapshot` has kept it current; showing it is correct. Do not add `refetchOnMountOrArgChange` to force a skeleton: it costs Firestore reads for data that is not any fresher. Changes pushed by `onSnapshot` update the cache without a fetch, so they never toggle `isFetching`.
 
-Note: `src/main.tsx` sets a 5 min global `staleTime`, so cached data is common; the rule still applies to anything that can remount.
+Use `isLoading` only for first-load-only placeholders, where a skeleton on later fetches would cause a disruptive layout shift.
 
 ---
 
@@ -31,27 +33,27 @@ Note: `src/main.tsx` sets a 5 min global `staleTime`, so cached data is common; 
 
 Never leave a promise floating. When the result does not matter, mark it explicitly; when it does, chain `.then(...).catch(...)`.
 
-- Prefer TanStack `mutate()`: it returns `void` and routes a rejection to the mutation's `onError`.
-- `mutateAsync()` rejects on failure, so it needs `.catch()` (or a surrounding `try`/`catch`); a bare `void mutateAsync(...)` is an unhandled rejection.
+- An RTK Query mutation trigger returns a promise that resolves with `{ data }` or `{ error }`; it does not reject. Call `.unwrap()` to get a promise that rejects on failure, and always chain `.catch()` (or use `try`/`catch`).
+- A bare `void trigger(id)` silently drops the error, and `trigger(id).unwrap()` without `.catch()` is an unhandled rejection.
 - `void promise;` as a standalone statement is acceptable only if the promise cannot reject unhandled.
 
 ```typescript
-// ✅ mutate() — the mutation's onError handles failure
+// ✅ unwrap() — the caller handles the rejection
 onClick={() => {
-  deleteTransaction.mutate(id);
-}}
-
-// ✅ mutateAsync() — the caller catches
-onClick={() => {
-  deleteTransaction
-    .mutateAsync(id)
+  deleteTransaction(id)
+    .unwrap()
     .then(() => { closeDrawer(); })
-    .catch(() => { /* surfaced by the api interceptor */ });
+    .catch(() => { showError(); });
 }}
 
 // ❌ unhandled rejection
 onClick={() => {
-  void deleteTransaction.mutateAsync(id);
+  void deleteTransaction(id).unwrap();
+}}
+
+// ❌ error silently dropped
+onClick={() => {
+  void deleteTransaction(id);
 }}
 ```
 

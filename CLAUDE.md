@@ -28,15 +28,15 @@ npm run lint         # eslint, --max-warnings 0 (any warning fails)
 npm run preview      # serve the built dist/
 ```
 
-No test runner is configured; QA is manual, in the browser.
+Testing stack (fixed): Vitest + React Testing Library, Playwright against the Firebase emulators, Storybook. The runners are installed step by step with approval; once they exist, `npm run test` (unit/component) joins the after-editing checks; `npm run test:e2e` (Playwright) needs the emulators running and is run on demand, not after every edit. The User still confirms behavior in the browser.
 
 ## After editing
 
-Always run `npm run lint` and `npm run type-check`.
+Always run `npm run lint` and `npm run type-check`, plus `npm run test` once the test runner is installed.
 
 ## Rules (`.claude/rules/`)
 
-- **Every session**: `core/hard-walls.md` (always on, overrides everything), `core/workflow.md`, `core/architecture.md` (routing, state, API client, aliases, and the **no-barrel-imports** rule).
+- **Every session**: `core/hard-walls.md` (always on, overrides everything), `core/workflow.md`, `core/architecture.md` (routing, state, Firestore reads and Functions writes, shared package, aliases, and the **no-barrel-imports** rule).
 - **By file path** (`paths:` frontmatter, loads when a matching `src/` file is read or edited): `conventions/structure.md` (component/hook/type file layout), `conventions/naming.md`, `conventions/types.md` (types per domain, no barrels), `conventions/async-patterns.md` (`isFetching` vs `isLoading`, promises in callbacks).
 
 ## Hooks (`.claude/hooks/`, wired in `.claude/settings.local.json`)

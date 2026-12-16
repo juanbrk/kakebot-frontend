@@ -13,25 +13,26 @@ All types are centralized by domain in `src/types/[domain].types.ts`. **No barre
 
 ```typescript
 // ✅ Correct — import the type from its own file
-import type { TransactionDTO } from '@/types/transactions.types';
+import type { TransactionListProps } from '@/types/transactions.types';
 import type { Paginated } from '@/types/shared.types';
 
 // ❌ Wrong — barrel / folder import
-import type { TransactionDTO } from '@/types';
+import type { TransactionListProps } from '@/types';
 import { Transactions } from '@/types';
 ```
 
-When two domains export the same name, alias at the import: `import type { CategoryDTO as BudgetCategoryDTO } from '@/types/budgets.types'`.
+When two domains export the same name, alias at the import: `import type { CategoryOption as BudgetCategoryOption } from '@/types/budgets.types'`.
 
 ## Type Patterns
 
 ```typescript
-// DTOs - represent API responses
-export interface TransactionDTO {
-  id: string;
-  type: 'income' | 'expense';
-  amount: number;
-  currency: 'ARS' | 'USD';
+// Domain models come from the shared package; never redeclare them here
+import type { Transaction } from '@juanbrk/kakebot-shared';
+
+// View models - frontend-only shapes built for the UI
+export interface TransactionRowViewModel {
+  transaction: Transaction;
+  isSelected: boolean;
 }
 
 // Form Values - separate for Create/Update
@@ -46,7 +47,7 @@ export interface CreateTransactionFormValues extends Omit<UpdateTransactionFormV
 
 // Discriminated unions for reducer actions
 type SetLoading = { type: 'setLoading' };
-type SetData = { type: 'setData'; payload: TransactionDTO[] };
+type SetData = { type: 'setData'; payload: Transaction[] };
 export type TransactionActions = SetLoading | SetData;
 ```
 
@@ -54,12 +55,12 @@ export type TransactionActions = SetLoading | SetData;
 
 Before declaring a new type or interface anywhere, check whether it belongs in `src/types/`.
 
-**Rule**: if the type models an API shape, a DTO field, a domain entity, a form value, component props, or a shared data structure, define it in `src/types/[domain].types.ts` first and import it from there. Do NOT declare it locally in whichever file needs it first.
+**Rule**: if `@juanbrk/kakebot-shared` exports the type (domain entities such as `Transaction`, Firestore document shapes, callable Function inputs and outputs), import it from the package and never redeclare it here. Otherwise, if the type models a form value, component props, a view model, or a shared data structure, define it in `src/types/[domain].types.ts` first and import it from there. Do NOT declare it locally in whichever file needs it first.
 
-**Applies to hook files too**: mutation inputs, query response shapes and batch result types are API contracts; they belong in `src/types/[domain].types.ts` even when they look hook-only. Do not declare them inline or re-export them from the hook file.
+**Applies to hook files too**: mutation inputs, query response shapes and batch result types are API contracts; they come from the package or, if it does not export them, from `src/types/[domain].types.ts`, even when they look hook-only. Do not declare them inline or re-export them from the hook file.
 
 **Allowed locally**: private implementation shapes with zero reuse surface (e.g. a comparator type used only inside one function), and a provider's `{ children }: { children: ReactNode }`.
 
 ## Existing `src/types/index.ts`
 
-It is currently a single definitions file (not a re-export barrel). Do not add re-exports to it; new domain types go in their own `[domain].types.ts`. Splitting the existing file is tracked as a separate tech-debt ticket.
+It is **legacy**: a single definitions file (not a re-export barrel) whose domain models are replaced by the `@juanbrk/kakebot-shared` types in the migration ticket (see `architecture.md`). Do not add types or re-exports to it.

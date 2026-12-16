@@ -48,7 +48,7 @@ async function main() {
     process.stderr.write(
       `\n⚠️  [warn-is-loading] ${path.relative(process.cwd(), filePath)} uses \`isLoading\` from a hook:\n` +
       matches.join('\n') +
-      '\n  In remountable components (drawers, modals) use `isFetching` instead.\n' +
+      '\n  On queries whose argument can change (month, currency, filters) use `isFetching` (or `currentData`) instead.\n' +
       '  → See .claude/rules/conventions/async-patterns.md\n\n'
     );
   }
