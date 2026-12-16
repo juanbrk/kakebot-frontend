@@ -13,9 +13,10 @@ paths:
 // 1. Imports: external packages (react included) sorted alphabetically, then internal
 //    via the `@/` alias, then siblings. Always import from the concrete file — never
 //    from a folder or an index (no barrels).
+import type { Transaction } from '@juanbrk/kakebot-shared';
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchTransactions } from '@/hooks/transactions/search-transactions.hook';
-import type { TransactionListProps, TransactionDTO } from '@/types/transactions.types';
+import type { TransactionListProps } from '@/types/transactions.types';
 
 // 2. No inline types: props/state interfaces live in src/types/<domain>.types.ts
 //    Exception: a provider's `({ children }: { children: ReactNode })`.
@@ -39,7 +40,7 @@ export const TransactionList = ({ familyId, onSelect }: TransactionListProps) =>
 
   // 4d. Callbacks
   const handleSelect = useCallback(
-    (transaction: TransactionDTO) => {
+    (transaction: Transaction) => {
       setSelectedId(transaction.id);
       onSelect(transaction);
     },
@@ -49,7 +50,7 @@ export const TransactionList = ({ familyId, onSelect }: TransactionListProps) =>
   // 4e. Effects
 
   // 4f. Render helpers (if complex)
-  const renderItem = (transaction: TransactionDTO) => (
+  const renderItem = (transaction: Transaction) => (
     <li key={transaction.id} onClick={() => handleSelect(transaction)}>
       {transaction.description}
     </li>
@@ -74,20 +75,16 @@ const AmountBadge = ({ tone }: { tone: 'income' | 'expense' }) => (
 // The endpoint (Firestore queryFn filtering by familyId, plus onSnapshot) is defined
 // once in the RTK Query slice file, e.g. src/store/transactions.api.ts.
 import { useSearchTransactionsQuery } from '@/store/transactions.api';
+import type { SearchTransactionsOptions } from '@/types/transactions.types';
 
 /**
  * Fetches a family's transactions.
  *
- * @param options - familyId and enabled state
+ * @param options - familyId and enabled state. `familyId` always comes from the auth
+ *   custom claim, never from props filled by the route, the URL or a form input.
  * @returns RTK Query result with transaction data
  */
-export const useSearchTransactions = ({
-  familyId,
-  enabled = true,
-}: {
-  familyId?: string;
-  enabled?: boolean;
-} = {}) =>
+export const useSearchTransactions = ({ familyId, enabled = true }: SearchTransactionsOptions = {}) =>
   useSearchTransactionsQuery({ familyId: familyId ?? '' }, { skip: !enabled || !familyId });
 
 // No cache tags: onSnapshot keeps this endpoint current, and mutations never invalidate it
@@ -103,8 +100,13 @@ Hook files wrap the generated RTK Query hook (never re-export it: re-exports are
 ```typescript
 // /src/types/transactions.types.ts
 
-// DTOs
-export interface TransactionDTO { id: string; amount: number; description: string; date: Date }
+import type { Transaction } from '@juanbrk/kakebot-shared'; // domain model: never redeclared here
+
+// Hook options
+export interface SearchTransactionsOptions { familyId?: string; enabled?: boolean }
+
+// View models
+export interface TransactionRowViewModel { transaction: Transaction; isSelected: boolean }
 
 // Form values — separate for Create/Update
 export interface UpdateTransactionFormValues { id: string; amount: number; description: string }

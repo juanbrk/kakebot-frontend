@@ -13,25 +13,26 @@ All types are centralized by domain in `src/types/[domain].types.ts`. **No barre
 
 ```typescript
 // ✅ Correct — import the type from its own file
-import type { TransactionDTO } from '@/types/transactions.types';
+import type { TransactionListProps } from '@/types/transactions.types';
 import type { Paginated } from '@/types/shared.types';
 
 // ❌ Wrong — barrel / folder import
-import type { TransactionDTO } from '@/types';
+import type { TransactionListProps } from '@/types';
 import { Transactions } from '@/types';
 ```
 
-When two domains export the same name, alias at the import: `import type { CategoryDTO as BudgetCategoryDTO } from '@/types/budgets.types'`.
+When two domains export the same name, alias at the import: `import type { CategoryOption as BudgetCategoryOption } from '@/types/budgets.types'`.
 
 ## Type Patterns
 
 ```typescript
-// DTOs - represent API responses
-export interface TransactionDTO {
-  id: string;
-  type: 'income' | 'expense';
-  amount: number;
-  currency: 'ARS' | 'USD';
+// Domain models come from the shared package; never redeclare them here
+import type { Transaction } from '@juanbrk/kakebot-shared';
+
+// View models - frontend-only shapes built for the UI
+export interface TransactionRowViewModel {
+  transaction: Transaction;
+  isSelected: boolean;
 }
 
 // Form Values - separate for Create/Update
@@ -46,7 +47,7 @@ export interface CreateTransactionFormValues extends Omit<UpdateTransactionFormV
 
 // Discriminated unions for reducer actions
 type SetLoading = { type: 'setLoading' };
-type SetData = { type: 'setData'; payload: TransactionDTO[] };
+type SetData = { type: 'setData'; payload: Transaction[] };
 export type TransactionActions = SetLoading | SetData;
 ```
 
