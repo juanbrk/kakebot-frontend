@@ -1,0 +1,19 @@
+# Decisions Log
+
+## 2026-12-16 — Logs de memoria versionados y ultra concisos
+- Sesiones y decisiones viven versionadas en el repo para que cada commit deje rastro, como en el backend.
+- Entradas de ≤ 3 bullets, solo resultados, las nuevas arriba: los logs del backend crecieron a cientos de líneas. Esta regla pisa los defaults de los comandos de commit.
+- Sin hook ni contador de consolidación: se consolida a mano cuando haga falta.
+
+## 2026-12-15 — Stack de tests fijo
+- Vitest + React Testing Library (unidad/componentes), Playwright contra los emuladores de Firebase, Storybook; ningún otro runner.
+- Cada herramienta se instala sola y con aprobación; la lógica pura que muestra números o fechas sale con su test.
+
+## 2026-12-15 — Datos: lecturas directas de Firestore, escrituras por Functions
+- El estado del servidor vive en RTK Query: lee Firestore en tiempo real, siempre filtrado por familia.
+- Escribe solo vía Functions; el listener trae el cambio, así que las mutaciones no invalidan caché (si no, traería el resumen viejo y duplicaría lecturas).
+- El navegador no calcula saldos: el backend escribe los resúmenes mensuales.
+
+## 2026-12-15 — Paquete compartido desde el backend
+- Tipos y helpers de dinero salen de un paquete que publica el CI del backend, para que la forma de los documentos coincida.
+- Aún no está publicado: hasta entonces, nada de código que dependa de un modelo de dominio.
