@@ -7,3 +7,10 @@ dist/
 TICKET.md
 docs/backlog.md
 docs/roadmap.md
+
+# BMad (local install, planning only on main)
+_bmad/
+_bmad-output/
+.claude/skills/bmad*/
+.claude/skills/bmod-*/
+skills-lock.json
