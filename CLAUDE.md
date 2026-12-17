@@ -30,7 +30,7 @@ npm run test         # Vitest once (unit/component, jsdom, TZ=UTC); exits on its
 npm run test:watch   # Vitest in watch mode
 ```
 
-Testing stack (fixed): Vitest + React Testing Library (installed; test files sit next to the file they test, shared setup in `src/test/`), Playwright against the Firebase emulators, Storybook. Playwright and Storybook are installed step by step with approval; `npm run test:e2e` (Playwright) needs the emulators running and is run on demand, not after every edit. The User still confirms behavior in the browser.
+Testing stack (fixed): Vitest + React Testing Library (installed; test files sit next to the file they test, `src/test/` holds only the shared setup and tests of the test environment itself, such as the timezone check), Playwright against the Firebase emulators, Storybook. Playwright and Storybook are installed step by step with approval; `npm run test:e2e` (Playwright) needs the emulators running and is run on demand, not after every edit. The User still confirms behavior in the browser.
 
 ## After editing
 
