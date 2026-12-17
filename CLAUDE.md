@@ -56,6 +56,12 @@ Each worktree tracks its ticket in a local, gitignored `TICKET.md` at the worktr
   - `ticket-backfill.cjs` (UserPromptSubmit, every message): once a real commit lands, replaces `` `PENDING-SHA` `` in `Hecho` with the real SHA and drops the `<!-- pending-since: … -->` marker. `/commit` and `/commit-lite` only write `PENDING-SHA` plus that marker; never a real SHA.
 - **Checkpoints**: `/technician-check` is the only skill that ticks `technician-check`; `/audit-pr` ticks `pr-audit`.
 
+## Memory logs (`.claude/memory/`)
+
+- `memory-sessions.md` (what was done) and `memory-decisions.md` (what was decided, and why): versioned, newest first, updated by `/commit`.
+- Entries are terse: ≤ 3 bullets, outcomes only, no file or function names (overrides `/commit`'s 5-bullet default).
+- No hook, no `dream-state.json`: consolidate by hand with `/mem-consolidate`.
+
 ## Branching
 
 Only `main` exists, plus one branch per worktree. Never implement on `main`; work in a worktree.
