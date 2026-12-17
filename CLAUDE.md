@@ -26,13 +26,15 @@ npm run build        # tsc && vite build (type-check gates the build)
 npm run type-check   # tsc --noEmit
 npm run lint         # eslint, --max-warnings 0 (any warning fails)
 npm run preview      # serve the built dist/
+npm run test         # Vitest once (unit/component, jsdom, TZ=UTC); exits on its own
+npm run test:watch   # Vitest in watch mode
 ```
 
-Testing stack (fixed): Vitest + React Testing Library, Playwright against the Firebase emulators, Storybook. The runners are installed step by step with approval; once they exist, `npm run test` (unit/component) joins the after-editing checks; `npm run test:e2e` (Playwright) needs the emulators running and is run on demand, not after every edit. The User still confirms behavior in the browser.
+Testing stack (fixed): Vitest + React Testing Library (installed; test files sit next to the file they test, shared setup in `src/test/`), Playwright against the Firebase emulators, Storybook. Playwright and Storybook are installed step by step with approval; `npm run test:e2e` (Playwright) needs the emulators running and is run on demand, not after every edit. The User still confirms behavior in the browser.
 
 ## After editing
 
-Always run `npm run lint` and `npm run type-check`, plus `npm run test` once the test runner is installed.
+Always run `npm run lint`, `npm run type-check` and `npm run test`.
 
 ## Rules (`.claude/rules/`)
 

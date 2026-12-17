@@ -46,3 +46,4 @@ export interface TransactionListProps {
 | Hook       | `src/hooks/[domain]/[action]-[entity].hook.ts` | `hooks/transactions/search-transactions.hook.ts` |
 | Types      | `src/types/[domain].types.ts`                | `types/transactions.types.ts`            |
 | Helper     | `src/helpers/[domain]/[name].ts`             | `helpers/transactions/format-amount.ts`  |
+| Test       | `[name].test.ts(x)` next to the file it tests | `components/Layout.test.tsx`            |

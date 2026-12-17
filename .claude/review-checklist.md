@@ -18,7 +18,7 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 | Lint | `npm run lint` | B (`--max-warnings 0`: un warning también falla) |
 | Tipos | `npm run type-check` | B. Línea base: falla en `main` por `src/services/api.ts(3,34)` (falta `vite-env.d.ts`) hasta el ticket de migración. Ese error es pre-existente, no hallazgo |
 | Build | `npm run build` | B. Misma línea base que Tipos (`tsc` corre primero) |
-| Tests | `npm run test` | B. Solo si el script existe en `package.json`; si no, se reporta "sin runner" y no es hallazgo |
+| Tests | `npm run test` | B |
 
 ## Review
 
@@ -92,7 +92,9 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 - Toda lógica pura nueva o modificada que produce un número o una fecha visible (límites de mes,
   porcentajes, parseo, formato) trae su test unitario en el mismo diff → **M**. Los totales no se
   calculan acá (ver B).
-- Si Vitest no está instalado y el diff agrega esa lógica igual (en vez de frenar y preguntar) → **M**.
+- Helper de fechas que depende de la zona del proceso en vez de nombrar `America/Argentina/Buenos_Aires`
+  (los tests corren en UTC y no lo ven), o cuyo test no cubre un instante cerca de la medianoche UTC → **M**.
+- Test fuera de `[nombre].test.ts(x)` junto al archivo que prueba (`conventions/naming.md`) → **m**.
 - Bug de lógica: el diff trae el test que falla antes del fix → **M**.
 
 ### H. Cambios en `.claude/` o `CLAUDE.md`
