@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — Logs de memoria versionados y ultra concisos
 - Sesiones y decisiones viven versionadas en el repo para que cada commit deje rastro, como en el backend.
-- Entradas de ≤ 3 bullets, solo resultados: los logs del backend crecieron a cientos de líneas.
+- Entradas de ≤ 3 bullets, solo resultados, las nuevas arriba: los logs del backend crecieron a cientos de líneas. Esta regla pisa los defaults de los comandos de commit.
 - Sin hook ni contador de consolidación: se consolida a mano cuando haga falta.
 
 ## 2026-12-15 — Stack de tests fijo

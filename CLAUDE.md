@@ -59,7 +59,7 @@ Each worktree tracks its ticket in a local, gitignored `TICKET.md` at the worktr
 ## Memory logs (`.claude/memory/`)
 
 - `memory-sessions.md` (what was done) and `memory-decisions.md` (what was decided, and why): versioned, newest first, updated by `/commit`.
-- Entries are terse: ≤ 3 bullets, outcomes only, no file or function names (overrides `/commit`'s 5-bullet default).
+- Entries in both logs: newest on top (right under the `#` heading), ≤ 3 bullets, never paragraphs, outcomes only, no file or function names. Overrides the `/commit` and `/commit-lite` defaults (5 bullets, "append", 1-paragraph decisions).
 - No hook, no `dream-state.json`: consolidate by hand with `/mem-consolidate`.
 
 ## Branching
