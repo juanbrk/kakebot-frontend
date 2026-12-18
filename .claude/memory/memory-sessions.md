@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-18: Producción sin vulnerabilidades conocidas (F4)
+
+### Completado
+- Router en react-router 7 y validación en zod 4 (con resolvers 7): `npm audit --omit=dev` en 0, sin avisos de future flags y la navegación probada en el navegador.
+
+### Pendiente
+- Nota del PR (revisión técnica y auditoría aprobadas); los 16 avisos de desarrollo (3 críticos) quedan para F5.
+
 ## 2026-12-16 – 2026-12-17: Logs de memoria concisos de sesiones y decisiones
 
 ### Completado
