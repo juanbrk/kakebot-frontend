@@ -95,6 +95,8 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 - Helper de fechas que depende de la zona del proceso en vez de nombrar `America/Argentina/Buenos_Aires`
   (los tests corren en UTC y no lo ven), o cuyo test no cubre un instante cerca de la medianoche UTC → **M**.
 - Test fuera de `[nombre].test.ts(x)` junto al archivo que prueba (`conventions/naming.md`) → **m**.
+  Excepción: `src/test/` guarda el setup compartido y los tests del propio entorno (p. ej.
+  `timezone.test.ts`); un test de entorno ahí no es hallazgo, un test de un componente o helper sí.
 - Bug de lógica: el diff trae el test que falla antes del fix → **M**.
 
 ### H. Cambios en `.claude/` o `CLAUDE.md`

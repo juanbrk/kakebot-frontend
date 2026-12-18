@@ -47,3 +47,4 @@ export interface TransactionListProps {
 | Types      | `src/types/[domain].types.ts`                | `types/transactions.types.ts`            |
 | Helper     | `src/helpers/[domain]/[name].ts`             | `helpers/transactions/format-amount.ts`  |
 | Test       | `[name].test.ts(x)` next to the file it tests | `components/Layout.test.tsx`            |
+| Test (env) | `src/test/[name].test.ts`: only tests of the test environment itself; `src/test/` also holds the shared setup | `test/timezone.test.ts` |
