@@ -1,4 +1,4 @@
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router';
 import { Home, Receipt, BarChart3, Settings as SettingsIcon } from 'lucide-react';
 import clsx from 'clsx';
 
