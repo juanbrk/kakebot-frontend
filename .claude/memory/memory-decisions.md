@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-18 — Router desde `react-router`, en modo declarativo
+- Se importa de `react-router`, el paquete oficial de v7; `react-router-dom` es solo un re-export y se quita.
+- El router sigue en modo declarativo: pasar a `createBrowserRouter` es un refactor aparte.
+- Los avisos de desarrollo, incluidos 3 críticos, no llegan a producción y quedan para F5.
+
 ## 2026-12-16 — Logs de memoria versionados y ultra concisos
 - Sesiones y decisiones viven versionadas en el repo para que cada commit deje rastro, como en el backend.
 - Entradas de ≤ 3 bullets, solo resultados, las nuevas arriba: los logs del backend crecieron a cientos de líneas. Esta regla pisa los defaults de los comandos de commit.
