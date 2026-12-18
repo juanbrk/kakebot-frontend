@@ -20,8 +20,8 @@ Non-negotiable constraints. They are always on; no other rule overrides them.
 ## Code Standards
 
 - **NEVER install packages without approval.**
-- **NEVER skip checks.** After editing, run `npm run lint`, `npm run type-check` and, once the test runner is installed, `npm run test`; the work is not done until all pass.
+- **NEVER skip checks.** After editing, run `npm run lint`, `npm run type-check` and `npm run test`; the work is not done until all pass.
 - **NEVER use barrel imports** (`index.ts` re-exports, `export * from`, `export * as X from`). Import from the concrete file. See `architecture.md`.
-- **The testing stack is fixed**: Vitest + React Testing Library (unit/component), Playwright against the Firebase emulators (e2e) and Storybook (components). **NEVER add another runner** (Jest, Cypress, Puppeteer, Selenium). Each tool is installed only with approval, one step at a time.
-- **Pure logic ships with tests**: any helper, selector or transformer that produces a number or date the user sees (month boundaries, percentages, parsing, formatting) gets a unit test in the same change. If Vitest is not installed yet, stop and ask before writing that logic: installing it is its own approved step, never a side effect of another ticket.
+- **The testing stack is fixed**: Vitest + React Testing Library (unit/component), Playwright against the Firebase emulators (e2e) and Storybook (components). **NEVER add another runner** (Jest, Cypress, Puppeteer, Selenium). Vitest + RTL are installed; Playwright and Storybook are installed only with approval, one step at a time.
+- **Pure logic ships with tests**: any helper, selector or transformer that produces a number or date the user sees (month boundaries, percentages, parsing, formatting) gets a unit test in the same change.
 - No "cleanup" changes outside the scope of the current task. Complex refactors and state-management changes are discussed first and tested across every affected component.
