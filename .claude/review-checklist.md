@@ -16,8 +16,8 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 | Check | Command | Falla = |
 |---|---|---|
 | Lint | `npm run lint` | B (`--max-warnings 0`: un warning también falla) |
-| Tipos | `npm run type-check` | B. Línea base: falla en `main` por `src/services/api.ts(3,34)` (falta `vite-env.d.ts`) hasta el ticket de migración. Ese error es pre-existente, no hallazgo |
-| Build | `npm run build` | B. Misma línea base que Tipos (`tsc` corre primero) |
+| Tipos | `npm run type-check` | B |
+| Build | `npm run build` | B |
 | Tests | `npm run test` | B |
 
 ## Review
@@ -45,7 +45,7 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 - Estado de UI (mes, ARS/USD, filtros) en slices; datos del servidor en RTK Query, nunca copiados
   a un slice → **M**.
 - Valores derivados con `createSelector`, cada uno con su test unitario → **M**.
-- Código nuevo sobre React Query, axios o `recharts` (en migración; lo existente no se marca) → **M**.
+- React Query, axios o `recharts` de vuelta (se desinstalaron en FE-2) → **M**.
 
 ### C. Async (`conventions/async-patterns.md`)
 - Guard de skeleton/carga con `isFetching` (o `currentData`) en toda query cuyo argumento puede
@@ -55,10 +55,11 @@ escrita o deja un flujo trabado · **m** = mejora menor.
   pelado o un `.unwrap()` sin `.catch()` pierde el error → **M**.
 
 ### D. Código compartido y tipos (`core/architecture.md`, `conventions/types.md`)
-- `parseArgentineAmount`, `formatARS`, `formatUSD` y los modelos de dominio (`User`, `Transaction`,
-  `Category`, documentos de Firestore, inputs/outputs de callables) vienen de
+- `parseArgentineAmount`, `formatARS`, `formatUSD`, `readIncomeCurrency` y los modelos de dominio
+  (`Expense`, `Income`, `Category`, documentos de Firestore, inputs/outputs de callables) vienen de
   `@juanbrk/kakebot-shared`. Reimplementarlos o redeclararlos acá → **M**.
-- Nada nuevo en `src/types/index.ts` (legacy) → **M**.
+- Moneda de un ingreso leída directo (`income.currency`) en vez de con `readIncomeCurrency`: los
+  ingresos viejos no la tienen y eran en pesos → **M**.
 - Tipos solo-frontend (props, form values, view models, opciones de hooks, inputs de mutation,
   shapes de respuesta) en `src/types/[dominio].types.ts`, nunca inline en un `.tsx` ni en el
   archivo del hook. Excepciones (`types.md` §Allowed locally): el `{ children }: { children: ReactNode }`
@@ -120,7 +121,5 @@ escrito a mano. Por eso los ítems de C (`isLoading`) y D (`any`) se revisan igu
 - Lo que ya cubren `tsc` y ESLint en los mechanical checks: errores de tipos, variables sin usar,
   `export * from`, re-exports, imports de `index` o de las carpetas alias (`@/types`, `@/hooks`…).
 - Estilo de formato: comillas, indentación, largo de línea, espaciado.
-- Código existente sobre React Query, axios, `recharts` o `@shared/*` que el diff no toca: lo
-  migra el ticket de migración.
 - Lo que `TICKET.md` manda explícitamente a `Diferido`.
 - Contenido de `TICKET.md` (es local y no se commitea).

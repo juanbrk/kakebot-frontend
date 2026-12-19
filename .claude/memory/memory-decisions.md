@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-18 – 2026-12-19 — Migración al stack: paquete fijado, una sola API, Firebase mínimo, gráficos por un componente
+- El paquete compartido se fija sin `^` y su token sale del entorno, nunca del repo (reemplaza el "aún no está publicado" del 2026-12-15); la moneda de un ingreso se lee siempre con su helper, porque los ingresos viejos no la tienen y eran en pesos.
+- Una sola API de RTK Query, sin tags; Firebase arranca solo con Firestore, y Auth y Functions entran con su primer uso, el login.
+- ECharts solo a través de un componente propio que el lint y los tipos hacen cumplir (un gráfico que use algo sin cargar no compila); la paleta la decide el primer gráfico real.
+
 ## 2026-12-19 — Sincronización del roadmap con Trello
 - Corre al arrancar sesión en la máquina de Juan, no en CI: el roadmap no se versiona y solo existe en el checkout principal.
 - Credenciales de solo lectura en el Llavero de macOS, pasadas solo al hook: nunca en archivos ni en el entorno de Claude.

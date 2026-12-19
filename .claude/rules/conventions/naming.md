@@ -34,7 +34,7 @@ export const FamilyProvider = () => {};
 
 // Props interfaces: ComponentNameProps, declared in src/types/<domain>.types.ts
 export interface TransactionListProps {
-  transactions: Transaction[]; // from @juanbrk/kakebot-shared
+  transactions: Expense[]; // from @juanbrk/kakebot-shared
   onTransactionSelect: (id: string) => void;
 }
 ```

@@ -39,11 +39,31 @@ module.exports = {
     'no-restricted-imports': [
       'error',
       {
-        paths: ['@/types', '@/hooks', '@/components', '@/services', '@/pages', '@/helpers', '@/test'].map((name) => ({
+        paths: ['@/types', '@/hooks', '@/components', '@/services', '@/pages', '@/helpers', '@/test', '@/store'].map((name) => ({
           name,
           message: 'Folder import is a barrel import. Import from the concrete file.',
         })),
       },
     ],
+    // ECharts only through the wrapper. A separate rule (the TS one supports
+    // allowTypeImports) so the Chart.tsx override does not have to repeat the folder list.
+    '@typescript-eslint/no-restricted-imports': [
+      'error',
+      {
+        patterns: [
+          {
+            group: ['echarts', 'echarts/*'],
+            allowTypeImports: true,
+            message: 'ECharts is only used through src/components/Chart.tsx. Render <Chart option={...} />.',
+          },
+        ],
+      },
+    ],
   },
+  overrides: [
+    {
+      files: ['src/components/Chart.tsx'],
+      rules: { '@typescript-eslint/no-restricted-imports': 'off' },
+    },
+  ],
 }
