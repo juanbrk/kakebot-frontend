@@ -47,6 +47,7 @@ Always run `npm run lint`, `npm run type-check` and `npm run test`.
 
 - **PreToolUse** `protect-sensitive-files`: blocks Read/Grep/Bash touching `.env*` (except `.env.example`), `.pem`, `.key`, `secrets/`, `credentials/` — even when the string only appears inside a command.
 - **PostToolUse** (Write/Edit): `typecheck` (tsc on `src/` edits), `format` (`eslint --fix`), `warn-any-in-types` (`any` in `*.types.ts`), `warn-is-loading` (`isLoading` vs `isFetching` in components/pages).
+- **SessionStart** (`startup`) `roadmap-sync.cjs`: for each `Pendiente` row of the main checkout's `docs/roadmap.md` (found via `--git-common-dir`, so it works from a worktree) whose Trello card is in HECHO, flips Estado to `Hecho` and prints "<ID> pasó a Hecho: pedí revisión de impacto". Skips rows without a link, `[Familia]` or "checklist". Silent when nothing changes; one warning line, roadmap untouched, on missing credentials, network or API errors, or when the roadmap has no ID/Trello/Estado table. The hook command reads `TRELLO_KEY` and `TRELLO_TOKEN` from the macOS Keychain (items `kakebot-trello-key` and `kakebot-trello-token`, read-only token) and passes them to the hook process only; never committed, never in a file. `ROADMAP_PATH` points it at a copy for manual tests; set but empty, it warns and stops instead of touching the real roadmap. Logic tested in `roadmap-sync.test.js`.
 
 ## Ticket Tracking (TICKET.md)
 
