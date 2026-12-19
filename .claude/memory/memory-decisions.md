@@ -5,6 +5,10 @@
 - Una sola API de RTK Query, sin tags; Firebase arranca solo con Firestore, y Auth y Functions entran con su primer uso, el login.
 - ECharts solo a través de un componente propio que el lint y los tipos hacen cumplir (un gráfico que use algo sin cargar no compila); la paleta la decide el primer gráfico real.
 
+## 2026-12-19 — Sincronización del roadmap con Trello
+- Corre al arrancar sesión en la máquina de Juan, no en CI: el roadmap no se versiona y solo existe en el checkout principal.
+- Credenciales de solo lectura en el Llavero de macOS, pasadas solo al hook: nunca en archivos ni en el entorno de Claude.
+- Todo o nada: si falla una consulta, no se cambia ninguna fila.
 ## 2026-12-18 — Router desde `react-router`, en modo declarativo
 - Se importa de `react-router`, el paquete oficial de v7; `react-router-dom` es solo un re-export y se quita.
 - El router sigue en modo declarativo: pasar a `createBrowserRouter` es un refactor aparte.

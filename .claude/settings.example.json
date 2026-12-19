@@ -32,6 +32,14 @@
           { "type": "command", "command": "node $CLAUDE_PROJECT_DIR/.claude/hooks/ticket-backfill.cjs" }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          { "type": "command", "command": "TRELLO_KEY=$(security find-generic-password -s kakebot-trello-key -w 2>/dev/null) TRELLO_TOKEN=$(security find-generic-password -s kakebot-trello-token -w 2>/dev/null) node $CLAUDE_PROJECT_DIR/.claude/hooks/roadmap-sync.cjs", "timeout": 15 }
+        ]
+      }
     ]
   }
 }
