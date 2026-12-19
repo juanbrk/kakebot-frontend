@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Chart } from '@/components/Chart';
+import type { ChartOption } from '@/types/charts.types';
 
 // jsdom no tiene layout ni ResizeObserver: se mockea ECharts y se captura el observer.
 const { chartInstance, init } = vi.hoisted(() => {
@@ -21,8 +22,18 @@ class ResizeObserverStub {
   disconnect = disconnect;
 }
 
-const OPTION_A = { series: [{ type: 'bar', data: [1, 2] }] };
-const OPTION_B = { series: [{ type: 'pie', data: [3, 4] }] };
+const OPTION_A: ChartOption = { series: [{ type: 'bar', data: [1, 2] }] };
+const OPTION_B: ChartOption = { series: [{ type: 'pie', data: [3, 4] }] };
+
+// Chequeo de tipos (lo corre `tsc`, no Vitest): lo que `Chart` no registra no compila.
+export const UNREGISTERED_OPTIONS: ChartOption[] = [
+  // @ts-expect-error -- serie de líneas sin registrar
+  { series: [{ type: 'line', data: [1] }] },
+  // @ts-expect-error -- componente `title` sin registrar
+  { title: { text: 'Gastos' } },
+  // @ts-expect-error -- componente `dataZoom` sin registrar
+  { dataZoom: [{}] },
+];
 
 describe('Chart', () => {
   beforeEach(() => {

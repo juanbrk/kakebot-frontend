@@ -8,7 +8,7 @@ import type { ChartProps } from '@/types/charts.types';
 
 // Único punto de entrada a ECharts (ESLint prohíbe importarlo en otro archivo).
 // Solo se registra lo que se usa, para que el bundle no cargue ECharts entero:
-// un tipo de gráfico nuevo se agrega acá.
+// un tipo de gráfico nuevo se agrega acá y en `ChartOption` (`@/types/charts.types`).
 use([BarChart, PieChart, GridComponent, LegendComponent, TooltipComponent, SVGRenderer]);
 
 const DEFAULT_CLASS_NAME = 'h-64 w-full';

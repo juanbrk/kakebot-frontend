@@ -128,22 +128,12 @@ else
   echo -e "${GREEN}✓ Worktree creado${NC}"
 fi
 
-# ── Step 2: Install dependencies ──────────────────────────────────────────────
+# ── Step 2: Copy local config files ────────────────────────────────────────────
+# Before npm install: if the install fails, the worktree already has its env
+# files and its hooks (protect-sensitive-files included); only `npm install` is left.
 
 echo ""
-echo -e "${YELLOW}[2/3] Instalando dependencias...${NC}"
-(cd "$WORKTREE_PATH" && npm install)
-# npm's ignore-scripts=true skips lifecycle scripts on install; run them by name
-# if the project defines any (no-op today: --if-present).
-if [ "$(npm config get ignore-scripts)" = "true" ]; then
-  (cd "$WORKTREE_PATH" && npm run --if-present postinstall && npm run --if-present prepare)
-fi
-echo -e "${GREEN}✓ Dependencias instaladas${NC}"
-
-# ── Step 3: Copy local config files ────────────────────────────────────────────
-
-echo ""
-echo -e "${YELLOW}[3/3] Copiando configuración local...${NC}"
+echo -e "${YELLOW}[2/3] Copiando configuración local...${NC}"
 ENV_COPIED=0
 for ENV_FILE in .env .env.local .env.test .env.prod; do
   SRC="$MAIN_REPO/$ENV_FILE"
@@ -173,6 +163,30 @@ elif [ -f "$WORKTREE_PATH/.claude/settings.example.json" ]; then
 else
   echo -e "  ${YELLOW}(sin $CLAUDE_SETTINGS ni settings.example.json — el worktree no tendrá hooks)${NC}"
 fi
+
+# ── Step 3: Install dependencies ──────────────────────────────────────────────
+
+echo ""
+echo -e "${YELLOW}[3/3] Instalando dependencias...${NC}"
+# @juanbrk/kakebot-shared comes from GitHub Packages, which needs NODE_AUTH_TOKEN
+# (see .npmrc). A shell that does not load ~/.zshrc (e.g. Claude's) may lack it;
+# npm's cache can still cover the install, so a missing token only warns.
+if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+  echo -e "  ${YELLOW}(NODE_AUTH_TOKEN no está definido: si @juanbrk/kakebot-shared no está en la caché de npm, el install falla con 401)${NC}"
+fi
+if ! (cd "$WORKTREE_PATH" && npm install); then
+  echo ""
+  echo -e "${RED}Error: npm install falló. El worktree y su configuración ya están creados.${NC}"
+  echo "Si fue un 401 de GitHub Packages, exportá NODE_AUTH_TOKEN (PAT classic con read:packages) y corré:"
+  echo "  cd \"$WORKTREE_PATH\" && npm install"
+  exit 1
+fi
+# npm's ignore-scripts=true skips lifecycle scripts on install; run them by name
+# if the project defines any (no-op today: --if-present).
+if [ "$(npm config get ignore-scripts)" = "true" ]; then
+  (cd "$WORKTREE_PATH" && npm run --if-present postinstall && npm run --if-present prepare)
+fi
+echo -e "${GREEN}✓ Dependencias instaladas${NC}"
 
 # ── Summary ────────────────────────────────────────────────────────────────────
 
