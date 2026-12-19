@@ -247,6 +247,23 @@ describe('run', () => {
     expect(read()).toBe(ROADMAP);
   });
 
+  it('sin la tabla ID/Trello/Estado (columna renombrada) avisa en una línea y no consulta Trello', async () => {
+    fs.writeFileSync(roadmapPath, ROADMAP.replace('| Trello | Estado |', '| Tarjeta | Estado |'));
+    const { fetchImpl, calls } = fakeTrello({ QgxcUKRU: 'HECHO', GiGpW4Ua: 'HECHO' });
+    const message = await run({ roadmapPath, ...CREDS, fetchImpl });
+    expect(message).toBe(
+      'roadmap-sync: el roadmap no tiene una tabla con columnas ID, Trello y Estado; no se revisó nada'
+    );
+    expect(calls).toHaveLength(0);
+  });
+
+  it('con la tabla pero sin filas Pendiente sale en silencio', async () => {
+    fs.writeFileSync(roadmapPath, applyDone(ROADMAP, new Set(['F4', 'B4'])).content);
+    const { fetchImpl, calls } = fakeTrello({});
+    expect(await run({ roadmapPath, ...CREDS, fetchImpl })).toBeNull();
+    expect(calls).toHaveLength(0);
+  });
+
   it('sin roadmap sale en silencio', async () => {
     const { fetchImpl, calls } = fakeTrello({});
     expect(await run({ roadmapPath: path.join(dir, 'no-existe.md'), ...CREDS, fetchImpl })).toBeNull();

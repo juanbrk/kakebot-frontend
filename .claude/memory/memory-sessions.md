@@ -1,5 +1,14 @@
 # Session Log
 
+## 2026-12-18 – 2026-12-19: El roadmap se sincroniza solo con la lista HECHO de Trello
+
+### Completado
+- Al abrir una sesión, las filas pendientes del roadmap cuya tarjeta ya está en HECHO pasan a Hecho y se avisa para revisar impacto; probado con Trello real.
+- Sin credenciales, sin red, con error de la API o sin la tabla ID/Trello/Estado: un aviso de una línea y el roadmap queda intacto. Revisión técnica y del PR aprobadas.
+
+### Pendiente
+- Tras el merge, activar el hook en el checkout principal.
+
 ## 2026-12-16 – 2026-12-17: Logs de memoria concisos de sesiones y decisiones
 
 ### Completado

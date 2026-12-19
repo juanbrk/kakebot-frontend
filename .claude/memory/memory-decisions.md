@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-19 — Sincronización del roadmap con Trello
+- Corre al arrancar sesión en la máquina de Juan, no en CI: el roadmap no se versiona y solo existe en el checkout principal.
+- Credenciales de solo lectura en el Llavero de macOS, pasadas solo al hook: nunca en archivos ni en el entorno de Claude.
+- Todo o nada: si falla una consulta, no se cambia ninguna fila.
+
 ## 2026-12-16 — Logs de memoria versionados y ultra concisos
 - Sesiones y decisiones viven versionadas en el repo para que cada commit deje rastro, como en el backend.
 - Entradas de ≤ 3 bullets, solo resultados, las nuevas arriba: los logs del backend crecieron a cientos de líneas. Esta regla pisa los defaults de los comandos de commit.

@@ -21,8 +21,26 @@ function cellsOf(line) {
   return t.slice(1, -1).split('|').map((c) => c.trim());
 }
 
-// Rows of every table whose header has ID, Trello and Estado (found by name, not
-// by position), minus the rows the hook must skip. `estadoCol` is internal.
+// Column positions when `cells` is the roadmap's header (ID, Trello and Estado,
+// found by name, not by position), or null.
+function headerCols(cells) {
+  const id = cells.indexOf('ID');
+  const trello = cells.indexOf('Trello');
+  const estado = cells.indexOf('Estado');
+  return id >= 0 && trello >= 0 && estado >= 0 ? { id, trello, estado } : null;
+}
+
+// True when `md` has a table the hook can read. Lets `run` tell "nothing to do"
+// apart from "a renamed column hid the table".
+function hasRoadmapTable(md) {
+  return md.split('\n').some((line) => {
+    const cells = cellsOf(line);
+    return cells !== null && headerCols(cells) !== null;
+  });
+}
+
+// Rows of every table whose header has ID, Trello and Estado, minus the rows the
+// hook must skip. `estadoCol` is internal.
 function scanTable(md) {
   const rows = [];
   let cols = null;
@@ -34,10 +52,7 @@ function scanTable(md) {
       return;
     }
     if (!cols) {
-      const id = cells.indexOf('ID');
-      const trello = cells.indexOf('Trello');
-      const estado = cells.indexOf('Estado');
-      if (id >= 0 && trello >= 0 && estado >= 0) cols = { id, trello, estado };
+      cols = headerCols(cells);
       return;
     }
     if (cells.every((c) => /^:?-+:?$/.test(c))) return; // separator row
@@ -154,7 +169,11 @@ async function run({ roadmapPath, key, token, fetchImpl }) {
     return 'roadmap-sync: faltan TRELLO_KEY/TRELLO_TOKEN (Llavero: kakebot-trello-key, kakebot-trello-token); no se revisó el roadmap';
   }
 
-  const pending = rowsToCheck(parseRoadmapRows(fs.readFileSync(roadmapPath, 'utf8')));
+  const md = fs.readFileSync(roadmapPath, 'utf8');
+  if (!hasRoadmapTable(md)) {
+    return 'roadmap-sync: el roadmap no tiene una tabla con columnas ID, Trello y Estado; no se revisó nada';
+  }
+  const pending = rowsToCheck(parseRoadmapRows(md));
   if (pending.length === 0) return null;
 
   const { doneIds, errors } = await checkCards(pending, { key, token, fetchImpl });
