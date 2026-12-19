@@ -4,6 +4,10 @@
 - Corre al arrancar sesión en la máquina de Juan, no en CI: el roadmap no se versiona y solo existe en el checkout principal.
 - Credenciales de solo lectura en el Llavero de macOS, pasadas solo al hook: nunca en archivos ni en el entorno de Claude.
 - Todo o nada: si falla una consulta, no se cambia ninguna fila.
+## 2026-12-18 — Router desde `react-router`, en modo declarativo
+- Se importa de `react-router`, el paquete oficial de v7; `react-router-dom` es solo un re-export y se quita.
+- El router sigue en modo declarativo: pasar a `createBrowserRouter` es un refactor aparte.
+- Los avisos de desarrollo, incluidos 3 críticos, no llegan a producción y quedan para F5.
 
 ## 2026-12-16 — Logs de memoria versionados y ultra concisos
 - Sesiones y decisiones viven versionadas en el repo para que cada commit deje rastro, como en el backend.
