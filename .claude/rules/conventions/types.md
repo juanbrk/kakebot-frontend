@@ -9,7 +9,7 @@ paths:
 
 ## File Structure
 
-All types are centralized by domain in `src/types/[domain].types.ts`. **No barrels**: there is no `src/types/index.ts` re-exporting domains, and no `export * from` / `export * as X from`. Each type is imported from the file that defines it.
+All types are centralized by domain in `src/types/[domain].types.ts`. **No barrels**: no `index.ts` in `src/types/` re-exporting domains, and no `export * from` / `export * as X from`. Each type is imported from the file that defines it.
 
 ```typescript
 // ✅ Correct — import the type from its own file
@@ -60,7 +60,3 @@ Before declaring a new type or interface anywhere, check whether it belongs in `
 **Applies to hook files too**: mutation inputs, query response shapes and batch result types are API contracts; they come from the package or, if it does not export them, from `src/types/[domain].types.ts`, even when they look hook-only. Do not declare them inline or re-export them from the hook file.
 
 **Allowed locally**: private implementation shapes with zero reuse surface (e.g. a comparator type used only inside one function), and a provider's `{ children }: { children: ReactNode }`.
-
-## Existing `src/types/index.ts`
-
-It is **legacy**: a single definitions file (not a re-export barrel) whose domain models are replaced by the `@juanbrk/kakebot-shared` types in the migration ticket (see `architecture.md`). Do not add types or re-exports to it.
