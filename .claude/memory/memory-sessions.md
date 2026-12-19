@@ -1,5 +1,14 @@
 # Session Log
 
+## 2026-12-18 – 2026-12-19: La web pasa a Redux Toolkit, RTK Query y Firebase (F2)
+
+### Completado
+- Paquete compartido con versión exacta (acceso de Actions concedido, todavía sin CI que lo use); React Query, axios y recharts fuera; store con RTK Query y Firebase (solo Firestore); type-check y build limpios por primera vez.
+- Gráficos solo a través de un componente propio de ECharts, que el lint y los tipos hacen cumplir; tipos locales borrados y reglas al día con el paquete; un worktree nuevo conserva su configuración aunque falle la instalación; la app pasó el chequeo en el navegador.
+
+### Pendiente
+- Ninguno: los criterios del ticket están cumplidos; el bundle de 690 kB queda diferido.
+
 ## 2026-12-18: Producción sin vulnerabilidades conocidas (F4)
 
 ### Completado

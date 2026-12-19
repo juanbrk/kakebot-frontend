@@ -13,7 +13,7 @@ paths:
 // 1. Imports: external packages (react included) sorted alphabetically, then internal
 //    via the `@/` alias, then siblings. Always import from the concrete file — never
 //    from a folder or an index (no barrels).
-import type { Transaction } from '@juanbrk/kakebot-shared';
+import type { Expense } from '@juanbrk/kakebot-shared';
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchTransactions } from '@/hooks/transactions/search-transactions.hook';
 import type { TransactionListProps } from '@/types/transactions.types';
@@ -34,13 +34,13 @@ export const TransactionList = ({ familyId, onSelect }: TransactionListProps) =>
 
   // 4c. Derived values / memoization
   const sorted = useMemo(
-    () => data?.slice().sort((a, b) => b.date.getTime() - a.date.getTime()),
+    () => data?.slice().sort((a, b) => b.date.toMillis() - a.date.toMillis()),
     [data],
   );
 
   // 4d. Callbacks
   const handleSelect = useCallback(
-    (transaction: Transaction) => {
+    (transaction: Expense) => {
       setSelectedId(transaction.id);
       onSelect(transaction);
     },
@@ -50,7 +50,7 @@ export const TransactionList = ({ familyId, onSelect }: TransactionListProps) =>
   // 4e. Effects
 
   // 4f. Render helpers (if complex)
-  const renderItem = (transaction: Transaction) => (
+  const renderItem = (transaction: Expense) => (
     <li key={transaction.id} onClick={() => handleSelect(transaction)}>
       {transaction.description}
     </li>
@@ -100,13 +100,13 @@ Hook files wrap the generated RTK Query hook (never re-export it: re-exports are
 ```typescript
 // /src/types/transactions.types.ts
 
-import type { Transaction } from '@juanbrk/kakebot-shared'; // domain model: never redeclared here
+import type { Expense } from '@juanbrk/kakebot-shared'; // domain model: never redeclared here
 
 // Hook options
 export interface SearchTransactionsOptions { familyId?: string; enabled?: boolean }
 
 // View models
-export interface TransactionRowViewModel { transaction: Transaction; isSelected: boolean }
+export interface TransactionRowViewModel { transaction: Expense; isSelected: boolean }
 
 // Form values — separate for Create/Update
 export interface UpdateTransactionFormValues { id: string; amount: number; description: string }

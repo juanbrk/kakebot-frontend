@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-18 – 2026-12-19 — Migración al stack: paquete fijado, una sola API, Firebase mínimo, gráficos por un componente
+- El paquete compartido se fija sin `^` y su token sale del entorno, nunca del repo (reemplaza el "aún no está publicado" del 2026-12-15); la moneda de un ingreso se lee siempre con su helper, porque los ingresos viejos no la tienen y eran en pesos.
+- Una sola API de RTK Query, sin tags; Firebase arranca solo con Firestore, y Auth y Functions entran con su primer uso, el login.
+- ECharts solo a través de un componente propio que el lint y los tipos hacen cumplir (un gráfico que use algo sin cargar no compila); la paleta la decide el primer gráfico real.
+
 ## 2026-12-18 — Router desde `react-router`, en modo declarativo
 - Se importa de `react-router`, el paquete oficial de v7; `react-router-dom` es solo un re-export y se quita.
 - El router sigue en modo declarativo: pasar a `createBrowserRouter` es un refactor aparte.
