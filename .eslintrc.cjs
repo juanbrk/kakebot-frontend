@@ -39,7 +39,7 @@ module.exports = {
     'no-restricted-imports': [
       'error',
       {
-        paths: ['@/types', '@/hooks', '@/components', '@/services', '@/pages', '@/helpers', '@/test'].map((name) => ({
+        paths: ['@/types', '@/hooks', '@/components', '@/services', '@/pages', '@/helpers', '@/test', '@/store'].map((name) => ({
           name,
           message: 'Folder import is a barrel import. Import from the concrete file.',
         })),
