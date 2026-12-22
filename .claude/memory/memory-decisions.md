@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-19 – 2026-12-22 — Herramientas de desarrollo: la mayor anterior con soporte, sin reglas nuevas
+- Vite y Vitest van a la mayor anterior (7 y 4), que todavía recibe parches de seguridad, sin el cambio de empaquetador de la última; nunca `npm audit fix --force`.
+- ESLint 10 con solo las dos reglas clásicas de hooks: las del compilador de React van en un ticket aparte (F7).
+- Node 24 es la versión del proyecto y el CI, cuando exista, la toma de ahí; ninguna dependencia sube a una versión que exija un Node fuera del rango declarado.
+
 ## 2026-12-18 – 2026-12-19 — Migración al stack: paquete fijado, una sola API, Firebase mínimo, gráficos por un componente
 - El paquete compartido se fija sin `^` y su token sale del entorno, nunca del repo (reemplaza el "aún no está publicado" del 2026-12-15); la moneda de un ingreso se lee siempre con su helper, porque los ingresos viejos no la tienen y eran en pesos.
 - Una sola API de RTK Query, sin tags; Firebase arranca solo con Firestore, y Auth y Functions entran con su primer uso, el login.

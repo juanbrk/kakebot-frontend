@@ -1,5 +1,14 @@
 # Session Log
 
+## 2026-12-19 – 2026-12-22: Herramientas de desarrollo sin vulnerabilidades (F5)
+
+### Completado
+- Vite, Vitest, ESLint y el entorno de los tests en versiones con soporte: `npm audit` completo en 0 (eran 16, 3 críticas, más un aviso nuevo del entorno de tests); tests, lint y tipos verdes, y la app arranca sin errores.
+- El lint pasa a la configuración nueva con las mismas reglas propias, probadas con casos que fallan y que pasan; la versión de Node queda declarada; revisión técnica y auditoría cerradas, y las reglas nuevas de hooks tienen su ticket (F7).
+
+### Pendiente
+- Nota del PR; el aviso de tamaño del bundle y el CI quedan diferidos.
+
 ## 2026-12-18 – 2026-12-19: La web pasa a Redux Toolkit, RTK Query y Firebase (F2)
 
 ### Completado
