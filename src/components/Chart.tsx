@@ -1,6 +1,7 @@
 import { BarChart, PieChart } from 'echarts/charts';
 import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
-import { init, use } from 'echarts/core';
+// Renombrado: react-hooks 7 toma un `use()` suelto por el hook de React 19.
+import { init, use as registerEchartsModules } from 'echarts/core';
 import type { EChartsType } from 'echarts/core';
 import { SVGRenderer } from 'echarts/renderers';
 import { useEffect, useRef } from 'react';
@@ -9,7 +10,7 @@ import type { ChartProps } from '@/types/charts.types';
 // Único punto de entrada a ECharts (ESLint prohíbe importarlo en otro archivo).
 // Solo se registra lo que se usa, para que el bundle no cargue ECharts entero:
 // un tipo de gráfico nuevo se agrega acá y en `ChartOption` (`@/types/charts.types`).
-use([BarChart, PieChart, GridComponent, LegendComponent, TooltipComponent, SVGRenderer]);
+registerEchartsModules([BarChart, PieChart, GridComponent, LegendComponent, TooltipComponent, SVGRenderer]);
 
 const DEFAULT_CLASS_NAME = 'h-64 w-full';
 

@@ -72,7 +72,7 @@ escrita o deja un flujo trabado · **m** = mejora menor.
 ### E. Imports y estructura (`core/architecture.md` §No barrel imports, `conventions/structure.md`)
 - Import relativo a una carpeta (`../types`, `./hooks`): ESLint no lo distingue de un archivo → **M**.
 - Carpeta top-level nueva en `src/` (p. ej. `src/store/`) sin sumarla a `no-restricted-imports` en
-  `.eslintrc.cjs` → **M**.
+  `eslint.config.js` → **M**.
 - Alias nuevo o cambiado: `vite.config.ts` y `tsconfig.json` sincronizados; solo `@/*` → **M**.
 - Orden en un componente: imports (externos, `@/`, hermanos) → constantes → hooks → estado →
   derivados → callbacks → effects → render helpers → render; subcomponentes privados al final.
