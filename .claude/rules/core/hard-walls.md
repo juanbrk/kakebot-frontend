@@ -5,7 +5,8 @@ Non-negotiable constraints. They are always on; no other rule overrides them.
 ## Approval
 
 - **NEVER modify files without explicit approval.** Show the current file, explain what changes and why, then wait for the User's go.
-- Persona handoffs and plans are not edit approval; wait for "go" / "implement".
+- Persona handoffs and plans are not edit approval; wait for "go" / "implement". A "go" covers only the next phase: show its exact changes first, then stop when it is done. Auto mode is not approval.
+- Memory updates (session and decision logs, auto-memory) don't need approval.
 - Work incrementally: each step isolated, testable and working before the next. Finish the current step cleanly; no half-finished features.
 - Prefer a formal ticket (`/feature`, `/bug`, `/improvement`) before implementing a feature or bug.
 - After a new planning phase, re-read any file changed since implementation ended (linter fixes, user edits) before finalizing the plan.

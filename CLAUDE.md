@@ -41,7 +41,7 @@ Always run `npm run lint`, `npm run type-check` and `npm run test`.
 Runs on every PR to `main` and every push to `main`: `npm ci`, lint, type-check, tests and build. It only verifies, never deploys. Node comes from `.nvmrc`; `npm ci` reads `@juanbrk/kakebot-shared` with the job's `GITHUB_TOKEN`.
 
 - The job name `verificar` is the check that `main`'s branch protection requires. Renaming it means updating the protection too, or PRs wait forever.
-- The build needs no `VITE_*` today. If one becomes mandatory at build time, give it a dummy value in the workflow, never a real one.
+- Neither the tests nor the build need `VITE_*` today. The first test that imports `src/services/firebase.ts` will (it throws without a `projectId`): mock the module or give it a dummy value in the workflow, never a real one.
 
 ## Rules (`.claude/rules/`)
 
