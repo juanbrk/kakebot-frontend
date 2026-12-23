@@ -36,6 +36,13 @@ Testing stack (fixed): Vitest + React Testing Library (installed; test files sit
 
 Always run `npm run lint`, `npm run type-check` and `npm run test`.
 
+## CI (`.github/workflows/ci.yml`)
+
+Runs on every PR to `main` and every push to `main`: `npm ci`, lint, type-check, tests and build. It only verifies, never deploys. Node comes from `.nvmrc`; `npm ci` reads `@juanbrk/kakebot-shared` with the job's `GITHUB_TOKEN`.
+
+- The job name `verificar` is the check that `main`'s branch protection requires. Renaming it means updating the protection too, or PRs wait forever.
+- The build needs no `VITE_*` today. If one becomes mandatory at build time, give it a dummy value in the workflow, never a real one.
+
 ## Rules (`.claude/rules/`)
 
 - **Every session**: `core/hard-walls.md` (always on, overrides everything), `core/workflow.md`, `core/architecture.md` (routing, state, Firestore reads and Functions writes, shared package, aliases, and the **no-barrel-imports** rule).

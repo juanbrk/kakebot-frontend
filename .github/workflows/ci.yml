@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  # La protección de `main` exige este check por nombre: si se renombra, hay que cambiarla también.
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # El .npmrc lee NODE_AUTH_TOKEN para bajar @juanbrk/kakebot-shared de GitHub Packages.
+      - name: Instalar dependencias
+        run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tipos
+        run: npm run type-check
+
+      - name: Tests
+        run: npm run test
+
+      - name: Build
+        run: npm run build
