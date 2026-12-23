@@ -1,5 +1,14 @@
 # Session Log
 
+## 2026-12-22 – 2026-12-23: CI que verifica cada PR
+
+### Completado
+- Cada PR y cada push a `main` corre instalación limpia, lint, tipos, tests y build en GitHub, sin desplegar nada; todo verde en local y en la primera corrida en GitHub.
+- Las reglas aclaran que cada aprobación cubre solo la fase siguiente y que la memoria se actualiza sin pedir permiso.
+
+### Pendiente
+- Proteger `main` y probar que un PR con error queda bloqueado.
+
 ## 2026-12-19 – 2026-12-22: Herramientas de desarrollo sin vulnerabilidades (F5)
 
 ### Completado

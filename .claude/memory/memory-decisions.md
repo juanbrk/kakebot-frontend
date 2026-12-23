@@ -1,5 +1,10 @@
 # Decisions Log
 
+## 2026-12-22 – 2026-12-23 — CI solo verifica, y cada aprobación cubre una fase
+- El CI nunca despliega ni usa secretos reales: lee el paquete compartido con el token del propio job y toma Node de la versión del proyecto.
+- `main` va a exigir el check en verde, también a administradores, sin exigir la rama al día.
+- Un "go" aprueba solo la fase siguiente, con sus cambios mostrados antes; el modo automático no es aprobación.
+
 ## 2026-12-19 – 2026-12-22 — Herramientas de desarrollo: la mayor anterior con soporte, sin reglas nuevas
 - Vite y Vitest van a la mayor anterior (7 y 4), que todavía recibe parches de seguridad, sin el cambio de empaquetador de la última; nunca `npm audit fix --force`.
 - ESLint 10 con solo las dos reglas clásicas de hooks: las del compilador de React van en un ticket aparte (F7).
